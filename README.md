@@ -158,4 +158,4 @@ pinned at d=2 against known Conway patterns before anything runs in 4D; see
 - [`dlozeve/bqn-graphics`](https://github.com/dlozeve/bqn-graphics), a BQN
   array-to-PNM reference. This project emits PPM directly instead.
 - [BQN](https://mlochbaum.github.io/BQN/) and CBQN. Media-pipeline conventions
-  follow [BQNoise](https://github.com/4esv/BQNoise).
+  follow [BQNoise](https://github.com/mlochbaum/BQNoise).
