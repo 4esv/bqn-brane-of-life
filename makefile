@@ -22,7 +22,7 @@ SN     ?= 12
 .PHONY: test search frames mp4 gif hero clean
 
 test:
-	$(BQN) test/test_life.bqn
+	BQN=$(BQN) $(BQN) test/test_life.bqn
 
 search:
 	$(BQN) search.bqn $(D) $(SN)

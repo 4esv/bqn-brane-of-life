@@ -29,6 +29,18 @@ glShifts ← {𝕩⌽gl}¨ ⟨1‿1, 1‿¯1, ¯1‿1, ¯1‿¯1⟩
 g3 ← 4‿4‿4   ⥊ 1‿0‿0‿1‿0‿1‿1‿0
 g4 ← 4‿4‿4‿4 ⥊ 1‿0‿0‿1‿0‿1‿1‿0
 
+# brane.bqn must make its own output directory: a fresh clone has no frames/.
+# The second run finds the directory already there.
+root ← •path∾"/.."
+dir  ← root∾"/test-frames"
+Rm   ← {𝕤⋄•SH ⟨"rm", "-rf", dir⟩}
+Rm @
+Draw ← {𝕤⋄⊑ •SH ⟨"sh", "-c", "cd '"∾root∾"' && ${BQN:-bqn} brane.bqn k=2 d=2 n=8 steps=1 px=64 out=test-frames"⟩}
+first  ← Draw @
+second ← Draw @
+made ← •file.Exists dir∾"/0001.ppm"
+Rm @
+
 # ── checks: ⟨name, boolean⟩ ──────────────────────────────────────────────────
 tests ← ⟨
   ⟨"d2 blinker changes after 1 gen",    (conway eng.Life bl) ≢ bl⟩
@@ -39,6 +51,7 @@ tests ← ⟨
   ⟨"d3 step runs, shape conserved",      (≢conway eng.Life g3) ≡ ≢g3⟩
   ⟨"d4 step runs, shape conserved",      (≢conway eng.Life g4) ≡ ≢g4⟩
   ⟨"d4 rank stays 4 (dimension-agnostic)", (=conway eng.Life g4) = 4⟩
+  ⟨"brane.bqn makes its output directory",  (first=0) ∧ (second=0) ∧ made⟩
 ⟩
 
 # ── report ───────────────────────────────────────────────────────────────────
