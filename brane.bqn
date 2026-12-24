@@ -64,7 +64,9 @@ g0     ← {d>k ? seed.Slab n‿d‿dens‿sk‿wc‿wh ; seed.Noise n‿d‿den
 frames ← ⟨rule, steps⟩ eng.Trajectory g0          # list of steps+1 grids
 Brane  ← ((w0⊸⊑)⎉1)⍟(d-k)                          # slice hidden axes down to k-D
 Pad4   ← {s←•Repr 𝕩 ⋄ ('0'⥊˜0⌈4-≠s)∾s}           # zero-pad a frame index to width 4
-Path   ← {•wdpath∾"/"∾outdir∾"/"∾(Pad4 𝕩)∾".ppm"}
+dir    ← •wdpath∾"/"∾outdir
+{𝕤⋄•file.CreateDir dir}⍟(¬•file.Exists dir) @      # a fresh clone has no frames/
+Path   ← {dir∾"/"∾(Pad4 𝕩)∾".ppm"}
 
 Draw ← {i←𝕩
   gf ← i⊑frames                                    # full d-D state
